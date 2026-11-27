@@ -1,0 +1,741 @@
+<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>EUR/USD 24 Novembre 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --bg:#f1f3f5;
+  --surface:#ffffff;
+  --surface-2:#f7f9fa;
+  --ink:#0e141a;
+  --ink-2:#4a5563;
+  --muted:#8a94a0;
+  --rule:#e1e5e9;
+  --rule-strong:#cbd2d9;
+  --accent:#2a6fd6;
+  --accent-wash:rgba(42,111,214,.10);
+  --up:#0a7d3f;
+  --down:#b82f2f;
+  --warn:#9a6a05;
+  --fvg:#b07a10;
+  --term-bg:#0c1117;
+  --shadow:0 1px 2px rgba(14,20,26,.04), 0 14px 34px -24px rgba(14,20,26,.4);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0e12; --surface:#141a21; --surface-2:#10151b;
+    --ink:#e9eef4; --ink-2:#a4b0bd; --muted:#6c7885;
+    --rule:#212831; --rule-strong:#2f3944;
+    --accent:#4a90e8; --accent-wash:rgba(74,144,232,.16);
+    --up:#43c17a; --down:#e57373; --warn:#d8a53c; --fvg:#d8a53c;
+    --shadow:0 1px 2px rgba(0,0,0,.45), 0 18px 40px -26px rgba(0,0,0,.85);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b0e12; --surface:#141a21; --surface-2:#10151b;
+  --ink:#e9eef4; --ink-2:#a4b0bd; --muted:#6c7885;
+  --rule:#212831; --rule-strong:#2f3944;
+  --accent:#4a90e8; --accent-wash:rgba(74,144,232,.16);
+  --up:#43c17a; --down:#e57373; --warn:#d8a53c; --fvg:#d8a53c;
+  --shadow:0 1px 2px rgba(0,0,0,.45), 0 18px 40px -26px rgba(0,0,0,.85);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+.wrap{
+  max-width:1060px;margin:0 auto;
+  padding-block:26px 56px;
+  padding-left:max(18px, env(safe-area-inset-left, 0px));
+  padding-right:max(18px, env(safe-area-inset-right, 0px));
+  display:flex;flex-direction:column;gap:20px;
+}
+
+/* ---------- masthead ---------- */
+.masthead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;
+  border-bottom:1px solid var(--rule-strong);padding-bottom:14px}
+.eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0 0 5px}
+.masthead h1{margin:0;font-size:29px;font-weight:600;letter-spacing:-.015em;line-height:1.1;
+  font-family:"IBM Plex Mono",ui-monospace,monospace}
+.masthead .sub{margin:7px 0 0;color:var(--ink-2);font-size:13px}
+.sources{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--ink-2);
+  border:1px solid var(--rule-strong);border-radius:2px;padding:8px 11px;background:var(--surface-2);white-space:nowrap}
+.sources b{color:var(--ink);font-weight:600}
+
+/* ---------- hero verdict ---------- */
+.hero{
+  background:var(--surface);border:1px solid var(--rule);border-radius:3px;
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.hero-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.85fr);gap:22px;padding:20px 22px}
+@media (max-width:800px){.hero-main{grid-template-columns:1fr}}
+.verdict .k{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.verdict .v{
+  font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:6px 0 4px;
+  color:var(--down);display:flex;align-items:center;gap:10px;
+}
+.verdict .v.bull{color:var(--up)}
+.verdict .v.neutral{color:var(--ink-2)}
+.verdict .why{font-size:12.5px;color:var(--ink-2);margin:0 0 14px;max-width:44ch}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:30px;font-weight:500;letter-spacing:-.02em}
+.price span{font-size:13px;color:var(--down);font-weight:500}
+.price small{font-size:11.5px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;align-content:start}
+@media (max-width:420px){.tiles{grid-template-columns:1fr 1fr}}
+.tile .k{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.tile .v{font-size:19px;font-weight:500;font-family:"IBM Plex Mono",ui-monospace,monospace;margin-top:2px}
+.tile .n{font-size:11.5px;color:var(--muted);margin-top:1px}
+.sparkwrap{border-top:1px solid var(--rule);background:var(--surface-2);padding:10px 22px 12px}
+.sparkcap{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+#spark{display:block;width:100%;height:auto;overflow:visible}
+
+/* ---------- cards ---------- */
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:3px;
+  padding:18px 22px;box-shadow:var(--shadow);min-width:0}
+.card h2{margin:0 0 3px;font-size:15px;font-weight:600}
+.card .cap{margin:0 0 14px;font-size:12.5px;color:var(--muted);max-width:76ch}
+.secnum{display:inline-block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;
+  color:var(--accent);font-weight:600;letter-spacing:.08em;margin-right:8px}
+
+/* ---------- charts ---------- */
+.chartwrap{position:relative;width:100%}
+#smcChart,#statChart{display:block;width:100%;height:auto;overflow:visible}
+.chartwrap svg text{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;
+  fill:var(--muted);font-variant-numeric:tabular-nums}
+.gridline{stroke:var(--rule);stroke-width:1}
+.eqline{stroke:var(--rule-strong);stroke-width:1}
+.liqline{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3;opacity:.85}
+.upbody{fill:var(--up);stroke:var(--up);stroke-width:.8}
+.downbody{fill:var(--down);stroke:var(--down);stroke-width:.8}
+.upwick{stroke:var(--up);stroke-width:1}
+.downwick{stroke:var(--down);stroke-width:1}
+.obzone{fill:var(--accent);opacity:.15}
+.obedge{stroke:var(--accent);stroke-width:1;opacity:.7}
+.fvgzone{fill:url(#hatch);opacity:.9}
+.fvgedge{stroke:var(--fvg);stroke-width:1;opacity:.55}
+.zlabel{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:9.5px;letter-spacing:.04em;font-weight:600}
+.series{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fc-median{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:4 3;opacity:.9}
+.band-outer{fill:var(--accent);opacity:.10}
+.band-inner{fill:var(--accent);opacity:.17}
+.enddot{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.crosshair{stroke:var(--rule-strong);stroke-width:1;pointer-events:none}
+.bostag{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:9.5px;font-weight:600;letter-spacing:.05em}
+.hit{fill:transparent}
+
+/* ---------- legend ---------- */
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}
+.legend span{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-2)}
+.key{width:14px;height:9px;border-radius:1px;flex:none}
+.key.ob{background:var(--accent-wash);border:1px solid var(--accent);opacity:.9}
+.key.fvg{background:repeating-linear-gradient(45deg,var(--fvg) 0 1px,transparent 1px 4px);border:1px solid var(--fvg)}
+.key.liq{border-top:1px dashed var(--muted);height:1px}
+.key.up{background:var(--up)}
+.key.down{background:var(--down)}
+
+/* ---------- reading rows ---------- */
+.rows{display:flex;flex-direction:column}
+.readrow{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:14px;align-items:baseline;
+  padding:11px 0;border-bottom:1px solid var(--rule)}
+.readrow:last-child{border-bottom:none}
+.readrow .k{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.readrow .v{font-size:13px;min-width:0}
+.readrow .v code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;color:var(--ink)}
+.pill{font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;
+  padding:3px 8px;border-radius:2px;white-space:nowrap;border:1px solid transparent}
+.pill.bear{color:var(--down);background:color-mix(in srgb,var(--down) 10%,transparent);border-color:color-mix(in srgb,var(--down) 26%,transparent)}
+.pill.bull{color:var(--up);background:color-mix(in srgb,var(--up) 10%,transparent);border-color:color-mix(in srgb,var(--up) 26%,transparent)}
+.pill.warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent);border-color:color-mix(in srgb,var(--warn) 28%,transparent)}
+.pill.neu{color:var(--ink-2);background:color-mix(in srgb,var(--muted) 14%,transparent);border-color:var(--rule-strong)}
+
+/* ---------- comparison ---------- */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.compare{grid-template-columns:1fr}}
+.ccard{border:1px solid var(--rule);border-radius:3px;background:var(--surface-2);padding:14px 16px;min-width:0}
+.ccard .who{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.ccard .say{font-size:13.5px;margin:6px 0 8px;font-weight:500}
+.ccard ul{margin:0;padding-left:16px;font-size:12.5px;color:var(--ink-2)}
+.ccard li{margin-bottom:4px}
+.agree{margin-top:14px;border-left:2px solid var(--accent);padding:2px 0 2px 14px;font-size:13px;color:var(--ink-2)}
+.agree b{color:var(--ink);font-weight:600}
+.debate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.debate-grid{grid-template-columns:1fr}}
+.stance{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:600;
+  letter-spacing:.07em;text-transform:uppercase;padding:3px 8px;border-radius:2px;
+  border:1px solid var(--rule-strong);color:var(--ink-2);margin-bottom:8px}
+.stance.short{color:var(--down);border-color:color-mix(in srgb,var(--down) 40%,transparent)}
+.stance.long{color:var(--up);border-color:color-mix(in srgb,var(--up) 40%,transparent)}
+.stance.flat{color:var(--muted)}
+.sizebar{height:4px;border-radius:2px;background:var(--rule);margin-top:8px;overflow:hidden}
+.sizebar i{display:block;height:100%;background:var(--accent)}
+.mini{display:flex;flex-direction:column;gap:1px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.mini:last-of-type{border-bottom:none}
+.mini .mk{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.mini .mv{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px;font-weight:500}
+.mini .mn{font-size:11.5px;color:var(--ink-2)}
+.scorestrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:6px}
+@media (max-width:700px){.scorestrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scorestrip .cell{border:1px solid var(--rule);border-radius:3px;padding:10px 12px;background:var(--surface-2)}
+.scorestrip .k{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.scorestrip .v{font-size:20px;font-weight:500;font-family:"IBM Plex Mono",ui-monospace,monospace;margin-top:2px}
+
+/* ---------- scenarios ---------- */
+.scen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.scen{grid-template-columns:1fr}}
+.sc{border:1px solid var(--rule);border-radius:3px;padding:14px 16px;background:var(--surface-2);
+  display:flex;flex-direction:column;gap:5px;position:relative;overflow:hidden;min-width:0}
+.sc::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--muted)}
+.sc.base::before{background:var(--accent)}
+.sc.down::before{background:var(--down)}
+.sc.up::before{background:var(--up)}
+.sc .name{font-size:11.5px;font-weight:600;letter-spacing:.01em}
+.sc .prob{font-size:25px;font-weight:500;line-height:1.1;font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:-.02em}
+.sc .rng{font-size:12.5px;font-family:"IBM Plex Mono",ui-monospace,monospace;color:var(--ink-2)}
+.sc .trig{font-size:12px;color:var(--ink-2);line-height:1.45}
+
+/* ---------- table ---------- */
+table{width:100%;border-collapse:collapse;font-size:12.8px}
+th{text-align:left;font-weight:500;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);padding:0 8px 7px 0;border-bottom:1px solid var(--rule-strong)}
+td{padding:8px 8px 8px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+tbody tr:last-child td{border-bottom:none}
+.num{text-align:right;font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;padding-right:0}
+th.num{padding-right:0}
+.lvl{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.src{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;
+  padding:2px 6px;border-radius:2px;border:1px solid var(--rule-strong);color:var(--ink-2);white-space:nowrap}
+.src.smc{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.type{color:var(--ink-2);font-size:12px}
+
+/* ---------- notes ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.note{border-left:2px solid var(--rule-strong);padding:2px 0 2px 14px;color:var(--ink-2);font-size:12.8px;margin:0}
+.note strong{color:var(--ink);font-weight:600}
+footer{border-top:1px solid var(--rule-strong);padding-top:16px;color:var(--muted);font-size:11.5px;line-height:1.6}
+footer p{margin:0 0 5px}
+footer b{color:var(--ink-2);font-weight:500}
+
+details{margin-top:12px;border-top:1px solid var(--rule);padding-top:10px}
+summary{cursor:pointer;font-size:11.5px;color:var(--ink-2);font-weight:500;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--muted)}
+details[open] summary::before{content:"▾ "}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tv{margin-top:8px;max-height:260px;overflow:auto}
+.tv td,.tv th{padding:5px 8px 5px 0;font-size:11.5px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div>
+      <p class="eyebrow">Report previsionale giornaliero · Forex</p>
+      <h1>EUR/USD</h1>
+      <p class="sub">__HEAD_DATE__</p>
+    </div>
+    <div class="sources">
+      <span><b>Prezzo</b> __SRC_BARS__</span>
+      <span><b>Riferimento</b> __SRC_ECB__</span>
+      <span><b>Metodi</b> forma del prezzo + statistica</span>
+    </div>
+  </header>
+
+  <!-- ============ VERDETTO ============ -->
+  <section class="hero">
+    <div class="hero-main">
+      <div class="verdict">
+        <div class="k">In una riga</div>
+        <div class="v __VERDICT_CLASS__" id="verdict">__VERDICT__</div>
+        <p class="why" id="verdictWhy">__VERDICT_WHY__</p>
+        <div class="price">
+          <b>__PRICE__</b>
+          <span>__DELTA__</span>
+          <small>vs chiusura precedente __PREV__</small>
+        </div>
+      </div>
+      <div class="tiles">
+        <div class="tile"><div class="k">Forza del movimento</div><div class="v">__RSI__</div><div class="n">__RSI_NOTE__</div></div>
+        <div class="tile"><div class="k">Movimento giornaliero</div><div class="v">__ATR__</div><div class="n">__ATR_NOTE__</div></div>
+        <div class="tile"><div class="k">Medie mobili</div><div class="v">__SMA__</div><div class="n">SMA 20 · 50 · 100</div></div>
+        <div class="tile"><div class="k">Dal massimo</div><div class="v">__DD__</div><div class="n">__DD_RANGE__</div></div>
+      </div>
+    </div>
+    <div class="sparkwrap">
+      <div class="sparkcap"><span>Nove mesi</span><span>feb 2026 → oggi</span></div>
+      <svg id="spark" role="img" aria-label="Andamento EUR/USD negli ultimi nove mesi"></svg>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Sintesi ragionata</h2>
+    <div id="sintesi-body" style="font-size:14px;line-height:1.65;max-width:78ch">__SINTESI__</div>
+  </section>
+
+  <!-- ============ SMC ============ -->
+  <section class="card">
+    <h2><span class="secnum">01</span>Che forma ha il prezzo</h2>
+    <p class="cap">Ogni candela è una giornata di contrattazioni: il corpo dice dove è aperta e dove ha chiuso, le due linee sottili dove è arrivata al massimo e al minimo. La linea grigia a metà è il punto di equilibrio delle ultime 30 sedute: sopra il prezzo è «caro», sotto è «a sconto». Le zone colorate sono i punti che il mercato ha lasciato aperti e che tende a rivisitare.</p>
+    <div class="chartwrap">
+      <svg id="smcChart" role="img" aria-label="Candele giornaliere EUR/USD con order block, fair value gap, liquidità ed equilibrio"></svg>
+    </div>
+    <div class="legend">
+      <span><i class="key up"></i>giornata in salita</span>
+      <span><i class="key down"></i>giornata in discesa</span>
+      <span><i class="key ob"></i>zona di offerta</span>
+      <span><i class="key fvg"></i>buco di prezzo</span>
+      <span><i class="key liq"></i>stop accumulati</span>
+    </div>
+    <details>
+      <summary>Dati della struttura</summary>
+      <div class="tv" id="smcTable"></div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Cosa dice la struttura</h2>
+    <div class="rows">
+      <div class="readrow"><div class="k">Direzione</div>
+        <div class="v">__TREND_TXT__</div>
+        <div class="pill __TREND_TAG_CLASS__">__TREND_TAG__</div></div>
+      <div class="readrow"><div class="k">Zona di offerta</div>
+        <div class="v">__OB_TXT__</div>
+        <div class="pill __OB_TAG_CLASS__">__OB_TAG__</div></div>
+      <div class="readrow"><div class="k">Buchi di prezzo</div>
+        <div class="v">__FVG_TXT__</div>
+        <div class="pill __FVG_TAG_CLASS__">__FVG_TAG__</div></div>
+      <div class="readrow"><div class="k">Posizione</div>
+        <div class="v">__PD_TXT__</div>
+        <div class="pill __PD_TAG_CLASS__">__PD_TAG__</div></div>
+      <div class="readrow"><div class="k">Liquidità</div>
+        <div class="v">__LIQ_TXT__</div>
+        <div class="pill __LIQ_TAG_CLASS__">__LIQ_TAG__</div></div>
+    </div>
+  </section>
+
+  <!-- ============ STATISTICA ============ -->
+  <section class="card">
+    <h2><span class="secnum">02</span>Il quadro statistico</h2>
+    <p class="cap">A sinistra le ultime 20 chiusure. A destra non una previsione, ma diecimila scenari simulati sulle prossime cinque sedute: la linea tratteggiata è il caso centrale, la banda stretta contiene metà degli esiti, quella larga il 90%.</p>
+    <div class="chartwrap">
+      <svg id="statChart" role="img" aria-label="Ultime 20 sedute e ventaglio previsionale delle cinque successive"></svg>
+    </div>
+    <div class="rows" style="margin-top:6px">
+      <div class="readrow"><div class="k">Spinta</div>
+        <div class="v">__MOM_TXT__</div>
+        <div class="pill __MOM_TAG_CLASS__">__MOM_TAG__</div></div>
+      <div class="readrow"><div class="k">Bande di prezzo</div>
+        <div class="v">__BB_TXT__</div>
+        <div class="pill __BB_TAG_CLASS__">__BB_TAG__</div></div>
+      <div class="readrow"><div class="k">Previsione</div>
+        <div class="v">__DIST_TXT__</div>
+        <div class="pill __DIST_TAG_CLASS__">__DIST_TAG__</div></div>
+      <div class="readrow"><div class="k">Oscillazione</div>
+        <div class="v">__VOL_TXT__</div>
+        <div class="pill __VOL_TAG_CLASS__">__VOL_TAG__</div></div>
+    </div>
+  </section>
+
+  <!-- ============ CONTESTO ============ -->
+  <section class="card">
+    <h2><span class="secnum">03</span>Cosa fanno gli altri, e cosa è già successo</h2>
+    <p class="cap">A sinistra cosa stanno facendo gli altri operatori, misurato sui dati ufficiali: i grandi fondi, il dollaro, la paura di mercato. A destra cosa è successo le altre volte che il prezzo si trovava in questa stessa situazione.</p>
+    <div class="compare">
+      <div class="ccard">
+        <div class="who">Cosa fanno gli altri</div>
+        __SENT_ROWS__
+      </div>
+      <div class="ccard">
+        <div class="who">Le altre volte · __ANALOG_N__ casi</div>
+        __ANALOG_ROWS__
+        <p class="note" style="margin-top:10px;border-left-width:2px">__ANALOG_TXT__</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DIBATTITO ============ -->
+  <section class="card">
+    <h2><span class="secnum">04</span>Tre modi di guardare gli stessi numeri</h2>
+    <p class="cap">Gli stessi dati letti con tre livelli di prudenza. Non sono tre pareri diversi: sono tre modi di pesare gli stessi segnali. Più sono in disaccordo, più la conclusione dipende da quanto rischio si vuole correre.</p>
+    <div class="debate-grid">__DEBATE_CARDS__</div>
+    <p class="agree"><b>__DEBATE_VERDICT__</b> __DEBATE_WHY__</p>
+  </section>
+
+  <!-- ============ SCENARI ============ -->
+  <section class="card">
+    <h2><span class="secnum">05</span>Cosa può succedere oggi</h2>
+    <p class="cap">Quanto spesso, nella simulazione, la chiusura di oggi cade in ciascuna delle tre fasce. Le fasce non sono inventate: sono i livelli descritti sopra.</p>
+    <div class="scen">
+      <div class="sc base">
+        <div class="name">Base · compressione</div>
+        <div class="prob">__P_BASE__%</div>
+        <div class="rng">__BASE_RNG__</div>
+        <div class="trig">__BASE_TRIG__</div>
+      </div>
+      <div class="sc down">
+        <div class="name">Ribasso · continuazione</div>
+        <div class="prob">__P_DOWN__%</div>
+        <div class="rng">__DOWN_RNG__</div>
+        <div class="trig">__DOWN_TRIG__</div>
+      </div>
+      <div class="sc up">
+        <div class="name">Rialzo · ritorno all'order block</div>
+        <div class="prob">__P_UP__%</div>
+        <div class="rng">__UP_RNG__</div>
+        <div class="trig">__UP_TRIG__</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIVELLI ============ -->
+  <section class="card">
+    <h2><span class="secnum">06</span>I prezzi che contano</h2>
+    <p class="cap">Una tabella sola per entrambe le letture. Un pip è l'unità minima del cambio: 0,0001. L'ultima colonna dice quanto è lontano il livello in «giornate normali di movimento»: sotto 1 è un livello che il prezzo può raggiungere in una seduta.</p>
+    <table>
+      <thead><tr><th>Prezzo</th><th>Che cos'è</th><th>Da dove</th><th class="num">Pip</th><th class="num">ATR</th></tr></thead>
+      <tbody id="levelsBody"></tbody>
+    </table>
+    <p class="note" style="margin-top:14px">__LEVELS_NOTE__</p>
+  </section>
+
+  <!-- ============ INVALIDAZIONE ============ -->
+  <section class="card">
+    <h2><span class="secnum">07</span>Cosa cambierebbe le cose</h2>
+    <div class="two">
+      <p class="note">__INV_UP__</p>
+      <p class="note">__INV_DOWN__</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="secnum">08</span>Quanto ci ha preso, finora</h2>
+    <p class="cap">Ogni report salva i propri scenari; il giorno dopo li confronta con la chiusura reale. Serve a rispondere a una domanda sola: quando questo report diceva «71%», quanto spesso ci ha preso?</p>
+    __SCORECARD__
+  </section>
+
+  <footer>
+    <p><b>Fonti.</b> __FOOT_SOURCES__</p>
+    <p><b>SMC.</b> Pivot frattali (2 barre per lato); rottura registrata sulla chiusura oltre l'ultimo swing confermato, BOS con il trend e CHoCH contro; order block = ultima candela di colore opposto nelle 12 barre precedenti la rottura; fair value gap = squilibrio a tre candele non ancora riempito; liquidità = massimi o minimi entro 0,25 ATR; premium/discount = posizione nel range delle __LOOKBACK__ sedute mostrate. Regole esplicite, non discrezionali: chi usa definizioni diverse otterrà zone diverse.</p>
+    <p><b>Statistica.</b> Bootstrap sui rendimenti giornalieri, 120.000 percorsi, orizzonte 1–5 sedute. Il modello non contiene eventi: decisioni di politica monetaria, dati macro, interventi o notizie non ancora pubblicate.</p>
+    <p><b>Avvertenza.</b> Analisi di mercato a scopo informativo, non consulenza in materia di investimenti e non sollecitazione all'acquisto o alla vendita. Il forex è a leva e può generare perdite superiori al margine versato. Le probabilità indicano frequenze del modello, non garanzie.</p>
+  </footer>
+</div>
+
+<script>
+const DATA = __DATA__;
+
+const MONTHS=["GEN","FEB","MAR","APR","MAG","GIU","LUG","AGO","SET","OTT","NOV","DIC"];
+const BARS = DATA.bars, SMC = DATA.smc, ST = DATA.stats, FC = DATA.forecast;
+const LAST = DATA.last, ATR = ST.atr_pips;
+const f2 = v => v.toFixed(2).replace(".", ",");
+const f4 = v => v.toFixed(4).replace(".", ",");
+const f5 = v => v.toFixed(5).replace(".", ",");
+const pip = v => Math.round((v - LAST) / 0.0001);
+const ns = "http://www.w3.org/2000/svg";
+
+function el(name, attrs){
+  const n = document.createElementNS(ns, name);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  return n;
+}
+function shortDate(iso){
+  const p = iso.split("-");
+  return `${parseInt(p[2],10)} ${MONTHS[parseInt(p[1],10)-1].toLowerCase()}`;
+}
+
+/* ---------------- sparkline ---------------- */
+function drawSpark(){
+  const svg = document.getElementById("spark");
+  const W = svg.parentElement.clientWidth;
+  const H = 46, M = {t:4, r:0, b:4, l:0};
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("width", W); svg.setAttribute("height", H);
+  svg.innerHTML = "";
+  const s = DATA.spark, n = s.length;
+  const lo = Math.min(...s), hi = Math.max(...s);
+  const x = i => M.l + (W - M.l - M.r) * i / (n - 1);
+  const y = v => M.t + (H - M.t - M.b) * (hi - v) / (hi - lo);
+  let d = "";
+  s.forEach((v, i) => { d += (i ? "L" : "M") + x(i) + " " + y(v); });
+  let area = `M ${x(0)} ${H-M.b} ` + s.map((v,i)=>`L ${x(i)} ${y(v)}`).join(" ") + ` L ${x(n-1)} ${H-M.b} Z`;
+  svg.appendChild(el("path", {d: area, fill: "var(--accent)", opacity: ".10"}));
+  svg.appendChild(el("path", {d, class: "series", "stroke-width": "1.6"}));
+  svg.appendChild(el("circle", {cx: x(n-1), cy: y(s[n-1]), r: 3, class: "enddot"}));
+}
+
+/* ---------------- SMC candles ---------------- */
+const STR_COL = {bear: "var(--down)", bull: "var(--up)"};
+
+function drawSMC(){
+  const svg = document.getElementById("smcChart");
+  const W = Math.max(320, svg.parentElement.clientWidth);
+  const narrow = W < 620;
+  const H = narrow ? 330 : 400;
+  const M = {t:20, r: narrow ? 10 : 14, b:30, l: narrow ? 46 : 56};
+  const pw = W - M.l - M.r, ph = H - M.t - M.b;
+  const n = BARS.length;
+
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("width", W); svg.setAttribute("height", H);
+  svg.innerHTML = "";
+
+  const defs = el("defs", {});
+  const pat = el("pattern", {id:"hatch", width:"5", height:"5", patternTransform:"rotate(45)", patternUnits:"userSpaceOnUse"});
+  pat.appendChild(el("line", {x1:"0", y1:"0", x2:"0", y2:"5", stroke:"var(--fvg)", "stroke-width":"1.2", opacity:".5"}));
+  defs.appendChild(pat);
+  svg.appendChild(defs);
+
+  let lo = Math.min(...BARS.map(b=>b.l)), hi = Math.max(...BARS.map(b=>b.h));
+  [...SMC.order_blocks, ...SMC.fvg_open].forEach(z => { lo = Math.min(lo, z.lo); hi = Math.max(hi, z.hi); });
+  const pad = (hi - lo) * 0.09;
+  lo -= pad; hi += pad;
+
+  const xAt = i => M.l + pw * (i + 0.5) / n;
+  const yAt = v => M.t + ph * (hi - v) / (hi - lo);
+  const bw = Math.max(3, Math.min(22, (pw / n) * 0.66));
+  const zoneX = idx => Math.min(xAt(Math.max(0, idx)), M.l + pw - 46);
+
+  function label(x, y, text, fill, anchor, size){
+    const t = el("text", {x, y, "text-anchor": anchor || "start", class:"zlabel",
+                          fill, "font-size": size || "9.5"});
+    t.setAttribute("paint-order", "stroke");
+    t.setAttribute("stroke", "var(--surface)");
+    t.setAttribute("stroke-width", "3");
+    t.setAttribute("stroke-linejoin", "round");
+    t.textContent = text;
+    svg.appendChild(t);
+  }
+
+  /* grid */
+  for (let v = Math.ceil(lo/0.01)*0.01; v <= hi; v += 0.01){
+    const y = yAt(v);
+    svg.appendChild(el("line", {x1:M.l, y1:y, x2:M.l+pw, y2:y, class:"gridline"}));
+    const t = el("text", {x:M.l-7, y:y+3.5, "text-anchor":"end"});
+    t.textContent = v.toFixed(4).replace(".", ",");
+    svg.appendChild(t);
+  }
+
+  /* zones behind the candles */
+  SMC.order_blocks.forEach(z => {
+    const idx = z.i - DATA.offset;
+    const x0 = zoneX(idx), y1 = yAt(z.hi), y2 = yAt(z.lo);
+    const h = Math.max(3, y2 - y1);
+    svg.appendChild(el("rect", {x:x0, y:y1, width: M.l+pw-x0, height:h, class:"obzone"}));
+    svg.appendChild(el("line", {x1:x0, y1:y1, x2:x0, y2:y2, class:"obedge"}));
+  });
+
+  SMC.fvg_open.forEach(z => {
+    const idx = z.i - DATA.offset;
+    if (idx < 0 || idx >= n) return;
+    const x0 = zoneX(idx), y1 = yAt(z.hi), y2 = yAt(z.lo);
+    const h = Math.max(3, y2 - y1);
+    svg.appendChild(el("rect", {x:x0, y:y1, width: M.l+pw-x0, height:h, class:"fvgzone"}));
+  });
+
+  /* liquidity */
+  let lastLiqY = null;
+  SMC.liquidity.forEach(p => {
+    const y = yAt(p.price);
+    if (y < M.t + 6 || y > M.t + ph - 4) return;
+    svg.appendChild(el("line", {x1:M.l, y1:y, x2:M.l+pw, y2:y, class:"liqline"}));
+    const txt = narrow
+      ? `${p.kind === "equal_highs" ? "max" : "min"} ug. ${f4(p.price)}`
+      : `${p.kind === "equal_highs" ? "massimi uguali" : "minimi uguali"}` +
+        `${p.status === "swept" ? " · spazzata" : ""} ${f4(p.price)}`;
+    let ly = y - 5;
+    if (lastLiqY !== null && Math.abs(ly - lastLiqY) < 15) ly = y + 13;
+    // the bottom band holds the order block, the gaps and the BOS tag: there
+    // the label would land on top of them, so the line speaks alone
+    if (ly > M.t + ph - 30) return;
+    const inOB = SMC.order_blocks.some(z => ly > yAt(z.hi) - 16 && ly < yAt(z.lo) + 16);
+    if (inOB) return;
+    lastLiqY = ly;
+    label(M.l + pw - 4, ly, txt, "var(--muted)", "end", narrow ? "9" : "9.5");
+  });
+
+  /* equilibrium */
+  const eq = SMC.premium_discount.eq;
+  if (yAt(eq) > M.t && yAt(eq) < M.t + ph){
+    svg.appendChild(el("line", {x1:M.l, y1:yAt(eq), x2:M.l+pw, y2:yAt(eq), class:"eqline"}));
+    label(M.l + 4, yAt(eq) + 13, narrow ? `50% · ${f4(eq)}` : `equilibrio 50% · ${f4(eq)}`,
+          "var(--muted)", "start", narrow ? "9" : "9.5");
+  }
+
+  /* candles */
+  BARS.forEach((b, i) => {
+    const x = xAt(i);
+    const up = b.c >= b.o;
+    svg.appendChild(el("line", {x1:x, y1:yAt(b.h), x2:x, y2:yAt(b.l), class: up ? "upwick" : "downwick"}));
+    const top = yAt(Math.max(b.o, b.c)), bot = yAt(Math.min(b.o, b.c));
+    const bh = Math.max(2.5, bot - top);
+    svg.appendChild(el("rect", {x: x-bw/2, y: top, width: bw, height: bh,
+                                class: up ? "upbody" : "downbody"}));
+  });
+
+  /* labels drawn last so their halo sits above the marks */
+  SMC.order_blocks.forEach(z => {
+    const idx = z.i - DATA.offset;
+    const x0 = zoneX(idx), y1 = yAt(z.hi), y2 = yAt(z.lo);
+    label(x0 + 6, (y1 + y2) / 2 + 3.5, "OB", "var(--accent)", "start", "10");
+  });
+
+  const ev = SMC.events[SMC.events.length - 1];
+  if (ev){
+    const bi = ev.i - DATA.offset, fi = ev.from_i - DATA.offset;
+    if (bi >= 0 && bi < n){
+      const y = yAt(ev.level);
+      const x1 = xAt(Math.max(0, fi)), x2 = xAt(bi);
+      svg.appendChild(el("line", {x1, y1:y, x2, y2:y, stroke:STR_COL[ev.dir],
+                                  "stroke-width":"1.3", "stroke-dasharray":"4 3"}));
+      label(x1 + 3, narrow ? y + 12 : y - 6, ev.type, STR_COL[ev.dir], "start", "10");
+    }
+  }
+
+  /* x ticks */
+  const ticks = narrow ? [0, 10, 20, 29] : [0, 6, 12, 18, 23, 29];
+  ticks.forEach(i => {
+    const t = el("text", {x: xAt(i), y: H-9,
+                          "text-anchor": i === 0 ? "start" : (i === n-1 ? "end" : "middle"),
+                          "font-size":"10"});
+    t.textContent = shortDate(BARS[i].d);
+    svg.appendChild(t);
+  });
+
+  /* crosshair */
+  const cross = el("line", {x1:0, y1:M.t, x2:0, y2:M.t+ph, class:"crosshair", opacity:0});
+  svg.appendChild(cross);
+  const hit = el("rect", {x:M.l, y:M.t, width:pw, height:ph, class:"hit"});
+  svg.appendChild(hit);
+  hit.addEventListener("mousemove", ev2 => {
+    const r = svg.getBoundingClientRect();
+    const px = (ev2.clientX - r.left) * (W / r.width);
+    let i = Math.floor((px - M.l) / (pw / n));
+    i = Math.max(0, Math.min(n-1, i));
+    cross.setAttribute("x1", xAt(i)); cross.setAttribute("x2", xAt(i));
+    cross.setAttribute("opacity", 1);
+  });
+  hit.addEventListener("mouseleave", () => cross.setAttribute("opacity", 0));
+
+  /* data table */
+  const rows = SMC.events.slice(-3).map(e =>
+    `<tr><td>${e.d}</td><td><b>${e.type}</b> ${e.dir === "bear" ? "ribassista" : "rialzista"}</td><td class="num lvl">${f4(e.level)}</td></tr>`
+  ).join("") + SMC.fvg_open.map(g =>
+    `<tr><td>${g.d}</td><td>fair value gap ${g.dir === "bear" ? "ribassista" : "rialzista"}</td><td class="num lvl">${f4(g.lo)}–${f4(g.hi)}</td></tr>`
+  ).join("") + SMC.liquidity.map(p =>
+    `<tr><td>${p.last_date}</td><td>${p.kind === "equal_highs" ? "massimi uguali" : "minimi uguali"} · ${p.status}</td><td class="num lvl">${f4(p.price)}</td></tr>`
+  ).join("");
+  document.getElementById("smcTable").innerHTML =
+    `<table><thead><tr><th>Data</th><th>Evento</th><th class="num">Livello</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+/* ---------------- statistical fan ---------------- */
+function drawStat(){
+  const svg = document.getElementById("statChart");
+  const W = Math.max(320, svg.parentElement.clientWidth);
+  const narrow = W < 620;
+  const H = narrow ? 260 : 300;
+  const M = {t:28, r: narrow ? 48 : 60, b:32, l: narrow ? 44 : 52};
+  const pw = W - M.l - M.r, ph = H - M.t - M.b;
+  const hist = BARS.slice(-20);
+  const n = hist.length + FC.length, aIdx = hist.length - 1;
+
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("width", W); svg.setAttribute("height", H);
+  svg.innerHTML = "";
+
+  const vals = hist.map(b=>b.c).concat(FC.flatMap(f=>[f.p5,f.p95]));
+  const lo = Math.floor(Math.min(...vals)*100)/100 - 0.0025;
+  const hi = Math.ceil(Math.max(...vals)*100)/100 + 0.0025;
+  const xAt = i => M.l + pw * i / (n - 1);
+  const yAt = v => M.t + ph * (hi - v) / (hi - lo);
+
+  const g0 = Math.ceil(lo*100)/100, g1 = Math.floor(hi*100)/100;
+  for (let v = g0; v <= g1 + 1e-9; v += 0.01){
+    const y = yAt(v);
+    svg.appendChild(el("line", {x1:M.l, y1:y, x2:M.l+pw, y2:y, class:"gridline"}));
+    const t = el("text", {x:M.l-7, y:y+3.5, "text-anchor":"end"});
+    t.textContent = v.toFixed(4).replace(".", ",");
+    svg.appendChild(t);
+  }
+
+  const xa = xAt(aIdx);
+  svg.appendChild(el("line", {x1:xa, y1:M.t-6, x2:xa, y2:M.t+ph, class:"eqline"}));
+  const fl = el("text", {x:xa+8, y:M.t-12, class:"zlabel", fill:"var(--accent)"});
+  fl.textContent = "PREVISIONE";
+  svg.appendChild(fl);
+
+  let poly = `M ${xa} ${yAt(hist[aIdx].c)}`;
+  FC.forEach((f,i) => poly += ` L ${xAt(aIdx+1+i)} ${yAt(f.p95)}`);
+  for (let i = FC.length-1; i >= 0; i--) poly += ` L ${xAt(aIdx+1+i)} ${yAt(FC[i].p5)}`;
+  svg.appendChild(el("path", {d: poly + " Z", class:"band-outer"}));
+
+  let poly2 = `M ${xa} ${yAt(hist[aIdx].c)}`;
+  FC.forEach((f,i) => poly2 += ` L ${xAt(aIdx+1+i)} ${yAt(f.p75)}`);
+  for (let i = FC.length-1; i >= 0; i--) poly2 += ` L ${xAt(aIdx+1+i)} ${yAt(FC[i].p25)}`;
+  svg.appendChild(el("path", {d: poly2 + " Z", class:"band-inner"}));
+
+  let dp = "";
+  hist.forEach((b,i) => { dp += (i ? "L" : "M") + xAt(i) + " " + yAt(b.c); });
+  svg.appendChild(el("path", {d: dp, class:"series"}));
+
+  let mp = `M ${xa} ${yAt(hist[aIdx].c)}`;
+  FC.forEach((f,i) => { mp += ` L ${xAt(aIdx+1+i)} ${yAt(f.p50)}`; });
+  svg.appendChild(el("path", {d: mp, class:"fc-median"}));
+
+  const ya = yAt(hist[aIdx].c);
+  svg.appendChild(el("circle", {cx:xa, cy:ya, r:4, class:"enddot"}));
+  const pl = el("text", {x:xa-12, y:ya-18, "text-anchor":"end", class:"zlabel", fill:"var(--ink)"});
+  pl.textContent = f4(LAST);
+  svg.appendChild(pl);
+
+  const lastF = FC[FC.length-1];
+  [[lastF.p95, "var(--ink-2)"], [lastF.p50, "var(--ink)"], [lastF.p5, "var(--ink-2)"]].forEach(([v, col]) => {
+    const t = el("text", {x: xAt(n-1)+8, y: yAt(v)+3.5, class:"zlabel", fill: col});
+    t.textContent = f4(v);
+    svg.appendChild(t);
+  });
+
+  const ticks = narrow ? [0, 10, aIdx, n-1] : [0, 5, 10, 15, aIdx, n-1];
+  ticks.forEach(i => {
+    const iso = i <= aIdx ? hist[i].d : DATA.fcDates[i - aIdx - 1];
+    const t = el("text", {x:xAt(i), y:H-8, "text-anchor": i===0 ? "start" : (i===n-1 ? "end" : "middle"), "font-size":"10"});
+    t.textContent = shortDate(iso);
+    svg.appendChild(t);
+  });
+}
+
+/* ---------------- levels table ---------------- */
+function buildLevels(){
+  const rows = DATA.levels;
+  document.getElementById("levelsBody").innerHTML = rows.map(r => {
+    const p = pip(r.v), at = (p / ATR).toFixed(1).replace(".", ",");
+    const cls = p < 0 ? "neg" : (p > 0 ? "pos" : "");
+    const sign = p > 0 ? "+" : "";
+    const pTxt = `${sign}${p}`.replace("-", "\u2212");
+    const style = r.s === "—" ? ' style="background:var(--accent-wash)"' : "";
+    const tag = r.s === "smc" ? "struttura" : (r.s === "stat" ? "statistica" : "—");
+    return `<tr${style}><td class="lvl">${f4(r.v)}</td><td class="type">${r.t}</td>` +
+           `<td><span class="src ${r.s === "smc" ? "smc" : ""}">${tag}</span></td>` +
+           `<td class="num ${cls}">${pTxt}</td><td class="num">${`${sign}${at}`.replace("-", "\u2212")}</td></tr>`;
+  }).join("");
+}
+
+function build(){
+  drawSpark(); drawSMC(); drawStat(); buildLevels();
+}
+build();
+let rz;
+window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(build, 130); });
+</script>
