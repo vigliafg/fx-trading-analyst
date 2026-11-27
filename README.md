@@ -14,7 +14,7 @@ Più quattro moduli di contesto deterministici:
 | `debate.py` | tre pesature (prudente/neutrale/aggressiva): il disaccordo è l'output |
 | `scorecard.py` | registra gli scenari e li valuta contro il close reale (self-score) |
 
-Il report finale (`eur-usd-brief.html` + grafico) è una pagina singola con verdetto, struttura SMC, statistica, confronto tra le due letture, scenari con probabilità e tabella livelli.
+Il report finale (`eur-usd-brief.html`) è una pagina singola con verdetto, struttura SMC, statistica, confronto tra le due letture, scenari con probabilità e tabella livelli.
 
 ## Installazione
 
@@ -60,17 +60,34 @@ python3 -m http.server 8765 -d ~   # poi http://localhost:8765/eur-usd-brief.htm
 La pipeline usata in produzione è inclusa in `scripts/` e `units/`:
 
 - `scripts/fx-daily-report.sh` — lancia il builder, poi (se presente la CLI `claude`) fa riscrivere solo la sintesi (max 130 parole, integrando le notizie delle 48h via RSS) e verifica che nessuna frase contraddica i numeri della pagina. Log in `~/.local/share/fx-report/daily.log`.
+- `scripts/fx-send-saved.py` — se Telegram è configurato (vedi sotto), invia l'HTML ai "Messaggi salvati" dell'account, come documento non compresso con caption data + verdetto.
 - `units/fx-report.service` + `units/fx-report.timer` — timer systemd utente, ogni giorno alle 16:30.
 
 Installazione del timer:
 
 ```bash
-mkdir -p ~/.local/bin ~/.config/systemd/user
-cp scripts/fx-daily-report.sh ~/.local/bin/
+mkdir -p ~/bin ~/.config/systemd/user
+cp scripts/fx-daily-report.sh scripts/fx-send-saved.py ~/bin/
 cp units/fx-report.* ~/.config/systemd/user/
 systemctl --user daemon-reload
 systemctl --user enable --now fx-report.timer
 ```
+
+### Invio Telegram (opzionale)
+
+`fx-send-saved.py` usa Telethon (da installare a parte, es. in un venv) e legge le
+credenziali da variabili d'ambiente o da file in `~/.config/fx-report/`:
+
+| Variabile | Significato | File alternativo |
+|---|---|---|
+| `FX_TELEGRAM_SESSION` | percorso della sessione Telethon | `~/.config/fx-report/telegram.session` |
+| `FX_TG_API_ID` | api_id dell'account | `~/.config/fx-report/api-id.txt` |
+| `FX_TG_API_HASH` | api_hash dell'account | `~/.config/fx-report/api-hash.txt` |
+
+Per un venv dedicato, `scripts/fx-daily-report.sh` sorga opzionalmente
+`~/.config/fx-report/env` (file locale, non nel repo), dove impostare ad esempio
+`FX_PYTHON=/percorso/venv/bin/python` oltre alle variabili sopra. Senza
+configurazione il passo di invio viene semplicemente saltato.
 
 Senza la CLI `claude` il timer funziona lo stesso: ottieni il report generato dal builder, solo senza la sintesi ragionata e la verifica di coerenza.
 
