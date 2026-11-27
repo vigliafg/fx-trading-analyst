@@ -1,0 +1,10 @@
+[Unit]
+Description=Timer del report previsionale EUR/USD (16:30)
+
+[Timer]
+OnCalendar=*-*-* 16:30:00
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

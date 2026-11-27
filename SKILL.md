@@ -209,7 +209,9 @@ the evidence in ninety.
 ## Step 8 — the charts
 
 Two charts, one per engine, plus the hero sparkline. Load the `dataviz` skill
-first.
+first if available (an internal style-guide skill, not shipped in this
+repository — the charts and the page work without it; the template already
+carries its own design tokens).
 
 - **SMC chart**: 25-35 candles, not more. At 60 bars every actionable zone
   collapses into a strip at the bottom of the plot and the annotation labels

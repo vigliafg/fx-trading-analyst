@@ -273,6 +273,16 @@ def main():
     out_path = Path(os.path.expanduser("~/eur-usd-brief.html"))
     symbol = "EURUSD=X"
     args = sys.argv[1:]
+    if "-h" in args or "--help" in args:
+        print(__doc__.strip())
+        print(
+            "\nOpzioni:\n"
+            "  --out PATH    percorso del report HTML (default: ~/eur-usd-brief.html)\n"
+            "  --pair SYM    simbolo Yahoo Finance (default: EURUSD=X)\n"
+            "\nOutput: il report HTML e il PNG del grafico nella stessa cartella\n"
+            "(<slug>-chart.png). Lo scorecard appende a ~/.local/share/fx-report/scenarios.csv"
+        )
+        return
     if "--out" in args:
         out_path = Path(os.path.expanduser(args[args.index("--out") + 1]))
     if "--pair" in args:

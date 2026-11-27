@@ -1,0 +1,8 @@
+[Unit]
+Description=Report previsionale giornaliero EUR/USD
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/bin/fx-daily-report.sh
+TimeoutStartSec=1800

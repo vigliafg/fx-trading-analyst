@@ -22,7 +22,8 @@ Il report finale (`eur-usd-brief.html` + grafico) è una pagina singola con verd
 git clone https://github.com/vigliafg/fx-trading-analyst.git ~/.claude/skills/fx-trading-analyst
 ```
 
-Dipendenze: Python 3.10+ solo stdlib (`urllib`, `json`, `csv`, `statistics`). Nessun pacchetto esterno.
+Dipendenze: **Python 3.10+ solo stdlib** (`urllib`, `json`, `csv`, `statistics`) e `curl`. Nessun pacchetto esterno.
+Facoltativa: la CLI `claude` (Claude Code), solo per il passo di revisione della pipeline automatica descritto più sotto.
 
 ## Uso
 
@@ -34,13 +35,45 @@ grafico previsionale della giornata
 analisi SMC EUR/USD
 ```
 
-Oppure in pipeline automatica — `build_report.py` esegue l'intera pipeline e scrive la pagina:
+Oppure direttamente da terminale — `build_report.py` esegue l'intera pipeline (fetch dati → indicatori → SMC → bootstrap → sentiment/analogs/debate/scorecard → pagina):
 
 ```bash
 python3 -I references/build_report.py --pair EURUSD=X
+python3 -I references/build_report.py --help   # opzioni
 ```
 
-Esempio di orchestrazione giornaliera (`fx-daily-report.sh`): un timer systemd lancia il builder, poi un agente riscrive solo la sintesi (max 130 parole, integrando le notizie delle 48h via RSS) e verifica che il testo non contraddica i numeri della pagina.
+### Output
+
+| File | Percorso |
+|---|---|
+| Report HTML | `~/eur-usd-brief.html` (personalizzabile con `--out`) |
+| Grafico | `~/eur-usd-chart.png` (stessa cartella dell'HTML, slug della coppia) |
+| Storico scenari | `~/.local/share/fx-report/scenarios.csv` |
+
+Aprili nel browser, oppure servili in rete locale:
+
+```bash
+python3 -m http.server 8765 -d ~   # poi http://localhost:8765/eur-usd-brief.html
+```
+
+## Automazione giornaliera (opzionale)
+
+La pipeline usata in produzione è inclusa in `scripts/` e `units/`:
+
+- `scripts/fx-daily-report.sh` — lancia il builder, poi (se presente la CLI `claude`) fa riscrivere solo la sintesi (max 130 parole, integrando le notizie delle 48h via RSS) e verifica che nessuna frase contraddica i numeri della pagina. Log in `~/.local/share/fx-report/daily.log`.
+- `units/fx-report.service` + `units/fx-report.timer` — timer systemd utente, ogni giorno alle 16:30.
+
+Installazione del timer:
+
+```bash
+mkdir -p ~/.local/bin ~/.config/systemd/user
+cp scripts/fx-daily-report.sh ~/.local/bin/
+cp units/fx-report.* ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now fx-report.timer
+```
+
+Senza la CLI `claude` il timer funziona lo stesso: ottieni il report generato dal builder, solo senza la sintesi ragionata e la verifica di coerenza.
 
 ## Regole del metodo
 
