@@ -29,10 +29,13 @@ When no pair is named, assume **EUR/USD** and say so in the header. When no date
 is named, assume today. Never ask a clarifying question first — run with the
 defaults and let the user redirect.
 
-Default deliverable: `~/eur-usd-brief.html` (pair slug in the name for others),
-plus `~/eur-usd-chart.png`. If the local static server is running on port 8765,
-the report is reachable at `http://localhost:8765/` — mention the URL and remind
-the user to reload.
+Default deliverable: `~/eur-usd-brief.html` (pair slug in the name for others).
+The page is **self-contained**: charts are inline SVG and the IBM Plex fonts are
+embedded as base64 data URIs (`embed_fonts()` in `build_report.py`) — no external
+requests, renders identically offline. If the font fetch fails the report keeps
+the Google Fonts `<link>` tags and warns on stderr. If the local static server is
+running on port 8765, the report is reachable at `http://localhost:8765/` —
+mention the URL and remind the user to reload.
 
 Every report file starts with `<meta charset="utf-8">`: these pages use the
 minus sign, the middle dot and accented Italian, and a page opened without the

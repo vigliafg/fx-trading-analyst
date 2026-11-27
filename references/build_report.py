@@ -11,6 +11,7 @@ the table and the text cannot disagree — there is one source object.
 """
 from __future__ import annotations
 
+import base64
 import datetime as dt
 import json
 import os
@@ -269,6 +270,38 @@ def it_date(iso):
     return f"{d.day} {MONTHS_IT[d.month - 1]}"
 
 
+def embed_fonts(html):
+    """Inline the Google Fonts (IBM Plex) as base64 data URIs so the report
+    is a single self-contained file that renders identically offline.
+    On any network failure the original <link> tags are kept untouched."""
+    link_re = re.compile(r'<link[^>]*fonts\.googleapis\.com[^>]*>')
+    if not link_re.search(html):
+        return html, 0
+    # Chrome-like UA: Google serve i subset woff2 (più leggeri dei font interi)
+    ua = {"User-Agent": "Mozilla/5.0 (X11; Linux aarch64) AppleWebKit/537.36 "
+                        "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"}
+    try:
+        css_url = ("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:"
+                   "wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap")
+        req = urllib.request.Request(css_url, headers=ua)
+        css = urllib.request.urlopen(req, timeout=30).read().decode()
+        cache = {}
+
+        def to_data_uri(m):
+            url = m.group(1)
+            if url not in cache:
+                r = urllib.request.Request(url, headers=ua)
+                cache[url] = ("data:font/woff2;base64,"
+                              + base64.b64encode(urllib.request.urlopen(r, timeout=30).read()).decode())
+            return cache[url]
+
+        css = re.sub(r'url\((https://fonts\.gstatic\.com/[^)]+)\)', to_data_uri, css)
+        return link_re.sub('<style>\n' + css + '\n</style>', html), len(cache)
+    except Exception as e:  # offline / fonts unreachable: report stays link-based
+        print(f"ATTENZIONE font non incorporati ({e}): il report usa i link esterni", file=sys.stderr)
+        return html, 0
+
+
 def main():
     out_path = Path(os.path.expanduser("~/eur-usd-brief.html"))
     symbol = "EURUSD=X"
@@ -279,8 +312,9 @@ def main():
             "\nOpzioni:\n"
             "  --out PATH    percorso del report HTML (default: ~/eur-usd-brief.html)\n"
             "  --pair SYM    simbolo Yahoo Finance (default: EURUSD=X)\n"
-            "\nOutput: il report HTML e il PNG del grafico nella stessa cartella\n"
-            "(<slug>-chart.png). Lo scorecard appende a ~/.local/share/fx-report/scenarios.csv"
+            "\nOutput: il report HTML autocontenuto (grafici SVG inline e font IBM Plex\n"
+            "incorporati in base64: nessuna dipendenza esterna, renderizza identico offline).\n"
+            "Lo scorecard appende a ~/.local/share/fx-report/scenarios.csv"
         )
         return
     if "--out" in args:
@@ -706,8 +740,10 @@ def main():
     left = set(re.findall(r"__[A-Z_0-9]+__", tpl))
     if left:
         print("ATTENZIONE placeholder non risolti:", left, file=sys.stderr)
+    tpl, n_fonts = embed_fonts(tpl)
     out_path.write_text(tpl, encoding="utf-8")
-    print(f"scritto {out_path} · {len(tpl)} caratteri · {verdict} · base {round(p_base*100)}%")
+    fonts_msg = f" · {n_fonts} font incorporati (HTML autocontenuto)" if n_fonts else ""
+    print(f"scritto {out_path} · {len(tpl)} caratteri · {verdict} · base {round(p_base*100)}%{fonts_msg}")
 
 
 def business_days(start, n):

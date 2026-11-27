@@ -46,8 +46,7 @@ python3 -I references/build_report.py --help   # opzioni
 
 | File | Percorso |
 |---|---|
-| Report HTML | `~/eur-usd-brief.html` (personalizzabile con `--out`) |
-| Grafico | `~/eur-usd-chart.png` (stessa cartella dell'HTML, slug della coppia) |
+| Report HTML | `~/eur-usd-brief.html` (personalizzabile con `--out`) — autocontenuto: grafici SVG inline e font IBM Plex incorporati in base64, nessuna dipendenza esterna |
 | Storico scenari | `~/.local/share/fx-report/scenarios.csv` |
 
 Aprili nel browser, oppure servili in rete locale:
