@@ -20,4 +20,12 @@ Non toccare valori numerici, non toccare i grafici, non riscrivere la pagina, no
     --permission-mode acceptEdits \
     --allowedTools "Bash(python3:*)" "Bash(curl:*)" "Read" "Write" "Edit" "Grep" 2>&1
   echo "review_exit=$?"
+  # 3) invia l'HTML autocontenuto ai "Messaggi salvati" di Telegram
+  PY_SEND="$HOME/.venvs/ice-uploader/bin/python"
+  if [ -x "$PY_SEND" ] && [ -s "$HOME/eur-usd-brief.html" ]; then
+    "$PY_SEND" "$HOME/bin/fx-send-saved.py" 2>&1
+    echo "send_exit=$?"
+  else
+    echo "send_skip=venv o report mancante"
+  fi
 } >> "$LOG" 2>&1
